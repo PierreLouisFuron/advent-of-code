@@ -3,6 +3,8 @@ require './env'
 
 day = ARGV.first
 
+Dir.mkdir("#{CURRENT_YEAR}") unless File.exist?("#{CURRENT_YEAR}")
+
 # grab + save puzzle input
 get_puzzle_inputs(day)
 
