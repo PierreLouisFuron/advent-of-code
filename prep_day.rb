@@ -28,7 +28,10 @@ starting_string = <<~BOILERPLATE
   end
 BOILERPLATE
 
-File.write("#{dir_name}/#{USERNAME}/day_#{day}.rb", starting_string)
+solution_path = "#{dir_name}/#{USERNAME}/day_#{day}.rb"
+solution_action = File.exist?(solution_path) ? 'updated' : 'created'
+File.write(solution_path, starting_string)
+puts "+++ #{solution_path} #{solution_action}"
 
 # download puzzle description
 scrape_puzzle_description(day, "#{dir_name}/puzzle.md")

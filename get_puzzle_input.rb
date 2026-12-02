@@ -35,6 +35,7 @@ def request_puzzle(day, file_path)
   res = fetch_page(uri)
 
   File.open(file_path, 'w') { |f| f.write(res.body) }
+  puts "+++ #{file_path.delete_prefix('./')} created"
 end
 
 def scrap_test_input(day, file_path)
@@ -43,7 +44,10 @@ def scrap_test_input(day, file_path)
   doc = fetch_puzzle_page(day)
   code_block = doc.at_css('pre code')
 
-  File.open(file_path, 'w') { |f| f.write(code_block.text) } if code_block
+  if code_block
+    File.open(file_path, 'w') { |f| f.write(code_block.text) }
+    puts "+++ #{file_path.delete_prefix('./')} created"
+  end
 end
 
 def fetch_puzzle_page(day)
@@ -57,7 +61,9 @@ def scrape_puzzle_description(day, file_path)
   articles = doc.css('article.day-desc')
 
   markdown = articles.map { |article| html_to_markdown(article) }.join("\n\n---\n\n")
+  action = File.exist?(file_path) ? 'updated' : 'created'
   File.open(file_path, 'w') { |f| f.write(markdown) }
+  puts "+++ #{file_path.delete_prefix('./')} #{action}"
 end
 
 def html_to_markdown(element)
