@@ -16,5 +16,5 @@ Ruby repo to quickly pull puzzle inputs and share solutions for [Advent of Code]
     - the test input
     - your puzzle input
     - challenge files
-2. Run `ruby get_puzzle [DAY]` to update the puzzle description when the second part has been unlocked.
-3. Run `ruby submit_answer [DAY] [ANSWER]` to submit your answer
+2. Run `ruby get_puzzle.rb [DAY]` to update the puzzle description when the second part has been unlocked.
+3. Run `ruby submit_answer.rb [DAY] [ANSWER]` to submit your answer
