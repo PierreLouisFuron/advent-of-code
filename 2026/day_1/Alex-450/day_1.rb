@@ -5,6 +5,8 @@ is_test_mode_enabled = ['-t', '--test'].include?(test_parameter)
 filepath = "./2026/puzzle_inputs/day_1/full_input_day_1#{'_test' if is_test_mode_enabled}.txt"
 puzzle_input = File.readlines(filepath, chomp: true)
 
+# part 1 
+
 numbers = []
 
 puzzle_input.each do |line|
@@ -30,5 +32,11 @@ sorted_numbers = number_counts.sort_by { |number, count| count }
 part_1_answer = sorted_numbers.map { |n| n[0].to_i }.last(3).reduce(:*)
 
 p part_1_answer
+
+# part 2
+
+part_2_answer = sorted_numbers.map { |n| n[0].to_i }.first(3).reduce(:*)
+
+p part_2_answer
 
 
