@@ -33,6 +33,7 @@ def find_template(barcode, chunk_size)
       end
     end
   end
+  # replacing all remaining ? by r
   template.gsub('?','r')
 end
 
@@ -44,9 +45,7 @@ def guess_complete(fragmented_barcode)
     template = find_template(fragmented_barcode, i)
     break if template
   end
-
-  # replacing all remaining ? by r
-  template.gsub('?','r')
+  template
 end
 
 longest_barcode = ''
