@@ -36,7 +36,7 @@ p part_1_distance
 
 # part 2
 
-optimised_pattern = 
+optimised_instruction_list = 
   puzzle_input.select { |target| target == 'r'  } + 
   puzzle_input.select { |target| target == 'v'  } +
   puzzle_input.select { |target| target == 'b'  } +
@@ -44,6 +44,6 @@ optimised_pattern =
   puzzle_input.select { |target| target == 'y'  } +
   puzzle_input.select { |target| target == 'o'  }
 
-part_2_distance = find_distance_travelled(instruction_list: optimised_pattern)
+part_2_distance = find_distance_travelled(instruction_list: optimised_instruction_list)
 
 p part_2_distance
